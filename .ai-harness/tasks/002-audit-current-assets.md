@@ -1,6 +1,6 @@
 ---
 id: 002-audit-current-assets
-status: pending
+status: completed
 branch: ai/002-audit-current-assets
 scope: "docs only"
 ---
