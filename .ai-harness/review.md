@@ -65,6 +65,15 @@ MERGE READINESS: not ready
 
 Manual resolution:
 
+- The reviewer rejected the full worktree diff because it included stale unrelated deletions from an older branch base.
+- The reviewer explicitly found no blocking issue in the intended artifact itself.
+- Added `docs/MVP_SOURCE_CONFIDENCE_AUDIT.md` to the main project tree.
+- Kept only the intended 004 audit payload and harness metadata; unrelated stale worktree deletions were not merged.
+
+MERGE READINESS: ready after manual resolution
+
+Manual resolution:
+
 - Added `docs/PRODUCT_REQUIREMENTS.md` to the main project tree.
 - Replaced the old pending task queue with the PM-planned sequence `003` through `007`.
 - Kept `000-pm-plan-from-request` as completed project-level planning history.
@@ -197,3 +206,32 @@ sqlite3 -header -column roco_pvp.db "select count(*) as cnt from v_team_build_sh
 ```
 
 MERGE READINESS: ready
+
+## 2026-05-07 11:20:32 +0800
+
+Task: 004-audit-source-confidence\nWorktree: /Users/bendong/Documents/CodeX/.ai-worktrees/Game/004-audit-source-confidence\nReview output: /Users/bendong/Documents/CodeX/Game/.ai-harness/reviews/004-audit-source-confidence-review.txt\n\nFINDINGS
+
+1. Not ready: the diff against `main` includes unrelated broad deletions/modifications outside task `004` scope. `git diff --name-status main` shows removals of `docs/FIRST_MVP_QUERY_FLOW.md`, `docs/READ_ONLY_VALIDATION.md`, several `.ai-harness/reviews/*`, and `.ai-harness/runs/*`, plus edits to other task files. For a `scope: "docs only"` audit task focused on source-confidence mapping, these extra changes are unsafe to merge as part of this review.
+
+2. No blocking issues found in the new audit artifact itself. [`docs/MVP_SOURCE_CONFIDENCE_AUDIT.md`](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/004-audit-source-confidence/docs/MVP_SOURCE_CONFIDENCE_AUDIT.md:1) does satisfy the stated acceptance if this file is the intended payload: it maps MVP-critical claims to storage locations, assigns `confirmed fact` / `working assumption` / `inference`, gives short reasons, and makes unverified items explicit with next verification paths.
+
+TEST EVIDENCE
+
+- Inspected task requirements in [.ai-harness/tasks/004-audit-source-confidence.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/004-audit-source-confidence/.ai-harness/tasks/004-audit-source-confidence.md:1).
+- Reviewed the proposed artifact in [`docs/MVP_SOURCE_CONFIDENCE_AUDIT.md`](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/004-audit-source-confidence/docs/MVP_SOURCE_CONFIDENCE_AUDIT.md:1).
+- Cross-checked cited repo sources:
+  - [`pvp_knowledge/README.md`](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/004-audit-source-confidence/pvp_knowledge/README.md:1)
+  - [`pvp_knowledge/spirits.md`](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/004-audit-source-confidence/pvp_knowledge/spirits.md:1)
+  - [`pvp_knowledge/teams.md`](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/004-audit-source-confidence/pvp_knowledge/teams.md:101)
+  - [`pvp_database/supplement_custom_team.js`](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/004-audit-source-confidence/pvp_database/supplement_custom_team.js:73)
+  - [`pvp_database/supplement_unicorn_thunder.js`](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/004-audit-source-confidence/pvp_database/supplement_unicorn_thunder.js:205)
+- Ran read-only `sqlite3` checks against `roco_pvp.db` for:
+  - `sources` entries `12`, `11`, `15`
+  - `spirits` rows for `白金独角兽`, `黑猫巫师`, `伊兰亚龙`
+  - `team_members` for `洛神杯宝马队`, `狮鹫`, `雷暴折射独角兽队`, `伊兰黑猫爆杀反热门队`
+  - `teams` source/opener/win-condition fields
+  - `build_recommendations` for `白金独角兽`, `黑猫巫师`, `伊兰亚龙`
+  - `spirit_skill_access` for `魔能爆` and `叶绿光束`
+- Ran `git status --short` and `git diff --name-status main` to assess merge scope.
+
+MERGE READINESS: not ready

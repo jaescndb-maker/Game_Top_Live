@@ -1,0 +1,5 @@
+Added [docs/MVP_SOURCE_CONFIDENCE_AUDIT.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/004-audit-source-confidence/docs/MVP_SOURCE_CONFIDENCE_AUDIT.md:1). It maps the MVP-critical unicorn and `伊兰黑猫爆杀反热门队` claims to their current file/DB locations, labels each one as `confirmed fact`, `working assumption`, or `inference`, and gives a short reason plus next verification path for every uncertain item.
+
+Key outcome: the safe fact surface is much narrower than the current stored answer surface. Base spirit profiles for `白金独角兽` / `黑猫巫师` / `伊兰亚龙`, plus roster membership for `洛神杯宝马队` and `狮鹫`, are solid. The risky areas are `雷暴折射独角兽队` roster/builds, all `伊兰黑猫爆杀反热门队` strategy claims, the `折射` subtype-effect table, and anything depending on `伊兰亚龙 -> 叶绿光束` legality; those are now explicitly marked so the first MVP flow can caveat or exclude them.
+
+Verification: I did read-only repo inspection and read-only `sqlite3` checks against `sources`, `spirits`, `teams`, `team_members`, `build_recommendations`, `spirit_skill_access`, and `core_rules`. No code/tests were configured for this docs-only task; the diff is limited to the new audit doc.
