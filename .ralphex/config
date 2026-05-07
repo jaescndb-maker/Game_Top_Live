@@ -1,0 +1,18 @@
+# local ralphex config for the Game project
+
+claude_command = .ralphex/scripts/codex-as-claude.sh
+claude_args =
+
+external_review_tool = codex
+codex_command = codex
+codex_model = gpt-5.4
+codex_reasoning_effort = high
+codex_timeout_ms = 3600000
+codex_sandbox = read-only
+
+move_plan_on_completion = false
+plans_dir = docs/plans
+iteration_delay_ms = 2000
+task_retry_count = 1
+session_timeout = 30m
+idle_timeout = 5m
