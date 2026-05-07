@@ -1,0 +1,12 @@
+已完成规划改动，没有实现产品代码。
+
+新增了 [PRODUCT_REQUIREMENTS.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/000-pm-plan-from-request/docs/PRODUCT_REQUIREMENTS.md)，把目标用户、用户目标、成功标准、约束、非目标、MVP 问题集和执行顺序写清楚了。文档明确把“直接回答 PVP 问题”定义为主工作流，把 SQL/日志/diff 定义为可选审计材料。
+
+我同时重排了待办任务，保留已完成任务不动，把后续顺序改成：
+1. [003-validate-data-pipeline.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/000-pm-plan-from-request/.ai-harness/tasks/003-validate-data-pipeline.md)：先做只读事实校验  
+2. [004-audit-source-confidence.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/000-pm-plan-from-request/.ai-harness/tasks/004-audit-source-confidence.md)：再做事实/假设/推断置信度审计  
+3. [005-define-first-mvp-query-flow.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/000-pm-plan-from-request/.ai-harness/tasks/005-define-first-mvp-query-flow.md)：定义最小用户问答流  
+4. [006-implement-first-mvp-slice.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/000-pm-plan-from-request/.ai-harness/tasks/006-implement-first-mvp-slice.md)：实现第一条最小 MVP 路径  
+5. [007-follow-up-rebuildability-gap.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/000-pm-plan-from-request/.ai-harness/tasks/007-follow-up-rebuildability-gap.md)：补 rebuildability 缺口规划
+
+验证方面，我做的是与本任务最接近的检查：确认 `docs/PRODUCT_REQUIREMENTS.md` 已存在且可读，逐个复核了任务文件内容和顺序。仓库没有配置自动测试命令，因此没有运行代码测试。当前 `git status` 会显示若干旧任务文件删除和新任务文件新增，这是因为我把待办任务按新计划重命名并重写了内容；这属于本次规划范围内的预期变更。
