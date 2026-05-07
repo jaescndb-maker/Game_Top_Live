@@ -1,0 +1,10 @@
+新增了只读验证文档 [READ_ONLY_VALIDATION.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/003-validate-data-pipeline/docs/READ_ONLY_VALIDATION.md:1)，并把任务状态更新为 `completed`，同时补了本次交接摘要 [003-validate-data-pipeline-dev.txt](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/003-validate-data-pipeline/.ai-harness/runs/003-validate-data-pipeline-dev.txt:1)。
+
+结论很直接：当前 `roco_pvp.db` 的核心总量和 handoff 完全一致，关键视图/FTS 也都存在，`伊兰黑猫爆杀反热门队` 的查询结果符合交接描述；但 MVP 关键实体覆盖并不完整。精灵层缺少 `狼王`、`岚鸟` 的精确命中，队伍层缺少 `高速闪击队` 的精确命中，对位层 `matchup_notes` 只对 `狼王` 和泛化 `高速队` 有直接文本命中，缺少对白金独角兽、恶魔狼、岚鸟、圣羽翼王、高速闪击队的直接覆盖。另外，`伊兰亚龙 -> 叶绿光束` 和 `黑猫巫师 -> 魔能爆` 虽然存在于 `spirit_skill_access`，但当前仍只是 `source_type='recommendation'`，这部分我在文档里明确标成了不确定项和下一步审计路径。
+
+本次验证只用了只读 `sqlite3` 查询，没有重建数据库，也没有改动源数据。最终工作树变更是：
+- `M` [.ai-harness/tasks/003-validate-data-pipeline.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/003-validate-data-pipeline/.ai-harness/tasks/003-validate-data-pipeline.md:1)
+- `??` [.ai-harness/runs/003-validate-data-pipeline-dev.txt](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/003-validate-data-pipeline/.ai-harness/runs/003-validate-data-pipeline-dev.txt:1)
+- `??` [docs/READ_ONLY_VALIDATION.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/003-validate-data-pipeline/docs/READ_ONLY_VALIDATION.md:1)
+
+验证方式是仓库内最接近验收要求的只读 SQL：总量核对、`sqlite_master` 结构核对、重点实体存在性查询、`v_team_build_sheet`/`v_type_weaknesses`/`skills_fts` 示例查询，以及高风险技能来源关系查询。

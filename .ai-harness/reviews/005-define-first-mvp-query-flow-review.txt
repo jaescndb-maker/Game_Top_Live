@@ -1,0 +1,27 @@
+FINDINGS
+
+No blocking findings.
+
+TEST EVIDENCE
+
+Reviewed the full proposed change set against `main`, including the unstaged task file update and untracked [docs/FIRST_MVP_QUERY_FLOW.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/005-define-first-mvp-query-flow/docs/FIRST_MVP_QUERY_FLOW.md:1).
+
+Inspected the acceptance-critical sections in [docs/FIRST_MVP_QUERY_FLOW.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/005-define-first-mvp-query-flow/docs/FIRST_MVP_QUERY_FLOW.md:35), [docs/FIRST_MVP_QUERY_FLOW.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/005-define-first-mvp-query-flow/docs/FIRST_MVP_QUERY_FLOW.md:47), [docs/FIRST_MVP_QUERY_FLOW.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/005-define-first-mvp-query-flow/docs/FIRST_MVP_QUERY_FLOW.md:63), [docs/FIRST_MVP_QUERY_FLOW.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/005-define-first-mvp-query-flow/docs/FIRST_MVP_QUERY_FLOW.md:105), and [docs/FIRST_MVP_QUERY_FLOW.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/005-define-first-mvp-query-flow/docs/FIRST_MVP_QUERY_FLOW.md:141). The doc is specific enough for follow-up implementation: it fixes one supported intent, a concrete input shape, an ordered output shape, explicit evidence boundaries, and explicit out-of-scope cases.
+
+Verified the cited repo facts with local SQLite inspection:
+- `teams` contains `伊兰黑猫爆杀反热门队` with `source_type = recommendation` and `source_id = 15`.
+- `team_members` resolves 6 members for that team, all with `needs_verification = 0`.
+- `build_recommendations` contains 6 rows for that team, all with `source_type = recommendation` and `source_id = 15`.
+- `sources.id = 15` is `用户实战思路-伊兰叶绿黑猫魔能爆`.
+- `v_team_build_sheet` returns 6 rows for the team and exposes the intended build-sheet surface.
+
+Commands used included:
+```bash
+sqlite3 -header -column roco_pvp.db "select t.name as team_name, t.source_type, t.source_id from teams t where t.name = '伊兰黑猫爆杀反热门队';"
+sqlite3 -header -column roco_pvp.db "select tm.slot, sp.name, sp.needs_verification from team_members tm join teams t on t.id = tm.team_id join spirits sp on sp.id = tm.spirit_id where t.name = '伊兰黑猫爆杀反热门队' order by tm.slot;"
+sqlite3 -header -column roco_pvp.db "select br.id, sp.name, br.source_type, br.source_id from build_recommendations br join spirits sp on sp.id = br.spirit_id where br.team_id = (select id from teams where name = '伊兰黑猫爆杀反热门队') order by br.id;"
+sqlite3 -header -column roco_pvp.db "select * from sources where id = 15;"
+sqlite3 -header -column roco_pvp.db "select count(*) as cnt from v_team_build_sheet where team_name = '伊兰黑猫爆杀反热门队';"
+```
+
+MERGE READINESS: ready

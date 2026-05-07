@@ -1,6 +1,6 @@
 ---
 id: 005-define-first-mvp-query-flow
-status: pending
+status: completed
 branch: ai/005-define-first-mvp-query-flow
 scope: "docs only"
 ---
@@ -21,3 +21,7 @@ Based on the product requirements, validation results, and confidence audit, def
 - The MVP query flow is specific enough for a follow-up implementation agent.
 - The flow states what the user sees first, what evidence is shown, and how uncertainty is labeled.
 - The flow excludes unsupported question types and low-confidence claims.
+
+## Output
+
+- `docs/FIRST_MVP_QUERY_FLOW.md`

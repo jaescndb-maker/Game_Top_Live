@@ -1,0 +1,5 @@
+已完成文档定义，核心产出在 [FIRST_MVP_QUERY_FLOW.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/005-define-first-mvp-query-flow/docs/FIRST_MVP_QUERY_FLOW.md) 和 [005-define-first-mvp-query-flow.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/005-define-first-mvp-query-flow/.ai-harness/tasks/005-define-first-mvp-query-flow.md)。
+
+这次把第一条 MVP 查询流收窄为唯一问题：`伊兰黑猫爆杀反热门队怎么配？`。文档明确了输入形状、首屏输出顺序、证据摘要、`事实/推荐/未承诺` 的边界，以及必须排除的超范围问题。之所以选这条流，是因为当前库里这支队伍存在、6 个成员都已入库且 `needs_verification = 0`，队伍和配招都能追到 `recommendation` 来源；而 `matchup_notes` 仍以 `inference` 为主，不适合作为第一条默认问答流。
+
+验证方面，我做了只读 SQL 核对，确认了该队在 `teams`、`team_members`、`build_recommendations`、`spirits`、`sources` 中都能闭环；另外检查了最终 diff，改动仍然是 `docs only`，没有越界到实现层。没有可运行的自动化测试配置，所以本次验收依赖文档覆盖度和只读数据核验。

@@ -1,6 +1,6 @@
 ---
 id: 003-validate-data-pipeline
-status: pending
+status: reviewed
 branch: ai/003-validate-data-pipeline
 scope: "read-only validation outputs or docs"
 ---

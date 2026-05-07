@@ -137,3 +137,63 @@ Manual resolution:
 - The prior blocking issue was about planning artifacts not being present for merge; that issue is resolved.
 
 MERGE READINESS: ready after manual resolution
+
+## 2026-05-07 11:04:52 +0800
+
+Task: 003-validate-data-pipeline\nWorktree: /Users/bendong/Documents/CodeX/.ai-worktrees/Game/003-validate-data-pipeline\nReview output: /Users/bendong/Documents/CodeX/Game/.ai-harness/reviews/003-validate-data-pipeline-review.txt\n\nFINDINGS
+
+No blocking findings.
+
+TEST EVIDENCE
+
+- Inspected [docs/READ_ONLY_VALIDATION.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/003-validate-data-pipeline/docs/READ_ONLY_VALIDATION.md:1), [docs/PRODUCT_REQUIREMENTS.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/003-validate-data-pipeline/docs/PRODUCT_REQUIREMENTS.md:1), and [.ai-harness/tasks/003-validate-data-pipeline.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/003-validate-data-pipeline/.ai-harness/tasks/003-validate-data-pipeline.md:1).
+- Verified the task output stays read-only: no DB rebuild scripts or write-path changes in the diff; the only tracked change is task status, with validation captured in new docs/run artifacts.
+- Re-ran the most relevant SQLite validation commands against `roco_pvp.db`:
+  - Core counts:
+    - `spirits=75`
+    - `skills=245`
+    - `teams=25`
+    - `build_recommendations=97`
+    - `type_matchups=324`
+    - `team_members=150`
+    - `matchup_notes=12`
+    - `spirit_skill_access=1245`
+  - Highlighted spirit coverage:
+    - Present: `白金独角兽`, `恶魔狼`, `圣羽翼王`, `伊兰亚龙`, `黑猫巫师`, `圣剑-X`, `音速犬`, `绒光优优`, `魔力猫`
+    - Missing exact names: `狼王`, `岚鸟`
+  - Matchup text coverage:
+    - Present: `狼王`, `高速队`
+    - Missing: `白金独角兽`, `恶魔狼`, `岚鸟`, `圣羽翼王`, `高速闪击队`
+- The documented result matches the rerun outputs and explicitly calls out exact mismatches, uncertain alias mappings, and concrete next fix tasks. That satisfies the acceptance criteria.
+
+MERGE READINESS: ready
+
+## 2026-05-07 11:11:07 +0800
+
+Task: 005-define-first-mvp-query-flow\nWorktree: /Users/bendong/Documents/CodeX/.ai-worktrees/Game/005-define-first-mvp-query-flow\nReview output: /Users/bendong/Documents/CodeX/Game/.ai-harness/reviews/005-define-first-mvp-query-flow-review.txt\n\nFINDINGS
+
+No blocking findings.
+
+TEST EVIDENCE
+
+Reviewed the full proposed change set against `main`, including the unstaged task file update and untracked [docs/FIRST_MVP_QUERY_FLOW.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/005-define-first-mvp-query-flow/docs/FIRST_MVP_QUERY_FLOW.md:1).
+
+Inspected the acceptance-critical sections in [docs/FIRST_MVP_QUERY_FLOW.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/005-define-first-mvp-query-flow/docs/FIRST_MVP_QUERY_FLOW.md:35), [docs/FIRST_MVP_QUERY_FLOW.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/005-define-first-mvp-query-flow/docs/FIRST_MVP_QUERY_FLOW.md:47), [docs/FIRST_MVP_QUERY_FLOW.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/005-define-first-mvp-query-flow/docs/FIRST_MVP_QUERY_FLOW.md:63), [docs/FIRST_MVP_QUERY_FLOW.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/005-define-first-mvp-query-flow/docs/FIRST_MVP_QUERY_FLOW.md:105), and [docs/FIRST_MVP_QUERY_FLOW.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/005-define-first-mvp-query-flow/docs/FIRST_MVP_QUERY_FLOW.md:141). The doc is specific enough for follow-up implementation: it fixes one supported intent, a concrete input shape, an ordered output shape, explicit evidence boundaries, and explicit out-of-scope cases.
+
+Verified the cited repo facts with local SQLite inspection:
+- `teams` contains `伊兰黑猫爆杀反热门队` with `source_type = recommendation` and `source_id = 15`.
+- `team_members` resolves 6 members for that team, all with `needs_verification = 0`.
+- `build_recommendations` contains 6 rows for that team, all with `source_type = recommendation` and `source_id = 15`.
+- `sources.id = 15` is `用户实战思路-伊兰叶绿黑猫魔能爆`.
+- `v_team_build_sheet` returns 6 rows for the team and exposes the intended build-sheet surface.
+
+Commands used included:
+```bash
+sqlite3 -header -column roco_pvp.db "select t.name as team_name, t.source_type, t.source_id from teams t where t.name = '伊兰黑猫爆杀反热门队';"
+sqlite3 -header -column roco_pvp.db "select tm.slot, sp.name, sp.needs_verification from team_members tm join teams t on t.id = tm.team_id join spirits sp on sp.id = tm.spirit_id where t.name = '伊兰黑猫爆杀反热门队' order by tm.slot;"
+sqlite3 -header -column roco_pvp.db "select br.id, sp.name, br.source_type, br.source_id from build_recommendations br join spirits sp on sp.id = br.spirit_id where br.team_id = (select id from teams where name = '伊兰黑猫爆杀反热门队') order by br.id;"
+sqlite3 -header -column roco_pvp.db "select * from sources where id = 15;"
+sqlite3 -header -column roco_pvp.db "select count(*) as cnt from v_team_build_sheet where team_name = '伊兰黑猫爆杀反热门队';"
+```
+
+MERGE READINESS: ready
