@@ -1,6 +1,6 @@
 ---
 id: 004-audit-source-confidence
-status: running
+status: pending
 branch: ai/004-audit-source-confidence
 scope: "docs only"
 ---
