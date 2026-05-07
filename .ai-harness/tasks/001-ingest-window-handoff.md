@@ -1,6 +1,6 @@
 ---
 id: 001-ingest-window-handoff
-status: pending
+status: completed
 branch: ai/001-ingest-window-handoff
 scope: ".ai-harness/context.md, docs/PROJECT_BRIEF.md, .ai-harness/tasks"
 ---
@@ -21,4 +21,3 @@ Read `.ai-harness/context.md` and convert the cross-window handoff into a concis
 - `docs/PROJECT_BRIEF.md` summarizes goal, current state, facts, assumptions, risks, and next steps.
 - `.ai-harness/tasks` contains project-specific tasks instead of generic starter tasks.
 - No production data files are modified.
-

@@ -7,16 +7,17 @@ scope: "docs only"
 
 # Goal
 
-Inventory the current Game project files and explain what each dataset, script, and database appears to do.
+Inventory the current PVP knowledge-base assets and classify what is authoritative source data versus derived or supporting material.
 
 # Constraints
 
 - Read files only.
 - Do not modify database or source data.
-- Mark unknowns explicitly.
+- Distinguish confirmed facts, assumptions, and unknowns.
+- Keep the output focused on files already present in this repo.
 
 # Acceptance
 
 - A docs file lists each major asset and its role.
-- The audit identifies the minimum command or check needed to validate the data pipeline.
-
+- Each major asset is labeled as source data, derived data, script, or documentation.
+- The audit identifies the minimum read-only command set needed to validate the current database contents.

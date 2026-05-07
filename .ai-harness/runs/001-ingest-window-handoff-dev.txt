@@ -1,0 +1,12 @@
+完成了范围内改动：新增项目简报 [PROJECT_BRIEF.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/001-ingest-window-handoff/docs/PROJECT_BRIEF.md)，并把 `.ai-harness/tasks` 从通用 starter 队列改成围绕当前 PVP 知识库的项目化小任务。当前任务文件 [001-ingest-window-handoff.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/001-ingest-window-handoff/.ai-harness/tasks/001-ingest-window-handoff.md) 已标记为 `completed`。
+
+简报里明确区分了确认事实、假设和推断，覆盖了目标、当前状态、风险和下一步。后续队列现在聚焦于：
+- 资产审计
+- `roco_pvp.db` 的只读校验
+- 关键策略结论的来源可信度审计
+- 基于已验证事实定义最小 MVP
+- 再实现第一小步
+
+我做的验证是当前任务最接近的验收路径：检查了 [PROJECT_BRIEF.md](/Users/bendong/Documents/CodeX/.ai-worktrees/Game/001-ingest-window-handoff/docs/PROJECT_BRIEF.md) 内容是否满足要求，逐个复核了 `.ai-harness/tasks/*.md`，并用 `git status --short` 确认改动只落在 `docs/` 和 `.ai-harness/tasks/`，没有修改 `roco_pvp.db`、CSV 或脚本文件。
+
+不确定性：简报中的项目现状和数量统计依赖 `.ai-harness/context.md` 的交接内容，本次没有进一步读取数据库做事实复核。这也是我把下一步任务收敛到只读验证和来源审计的原因。
